@@ -46,9 +46,10 @@ export default function Home() {
   const team = teams.find(t => t.id === teamId) ?? teams[0];
   const sortedTeams = useMemo(() => [...teams].sort((a,b) => b.score-a.score), [teams]);
 
-  useEffect(() => {
+  useEffect(() => {const client = supabase;
+if (!client) return;
     if (!joined || !supabase) return;
-    const channel = supabase.channel(`game-${gameCode}`)
+    const channel = client.channel(`game-${gameCode}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "players" }, payload => {
         if (payload.eventType === "DELETE") {
           setPlayers(old => old.filter(p => p.id !== (payload.old as Player).id));
@@ -61,7 +62,7 @@ export default function Home() {
       .subscribe();
     refreshPlayers();
     refreshTeams();
-    return () => { void supabase.removeChannel(channel); };
+    return () => { void client.removeChannel(channel); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [joined, gameCode]);
 
