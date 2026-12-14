@@ -1,0 +1,1 @@
+[{"eventName":"NEXT_CLI_SESSION_STOPPED","payload":{"nextVersion":"15.5.29","nodeVersion":"v24.22.2","cliCommand":"dev","durationMilliseconds":518170,"turboFlag":false,"pagesDir":false,"appDir":true,"isRspack":false}}]

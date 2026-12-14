@@ -1,0 +1,15 @@
+{
+  "name": "Saint-Loup Investigation",
+  "short_name": "Investigation",
+  "description": "Jeu d'enquête grandeur nature — L'Affaire des oubliés.",
+  "lang": "fr-FR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
